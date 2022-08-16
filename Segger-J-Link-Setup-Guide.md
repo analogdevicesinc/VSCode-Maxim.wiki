@@ -79,7 +79,7 @@ VSCode-Maxim can also be configured for use with the native JLinkGDBServer progr
 
     <img width="640px" src="https://user-images.githubusercontent.com/38844790/184979361-d14d6cf1-418c-4e35-90ca-cbb3100ff693.jpg">
 
-4. Download [Hello_World-JLink.zip](https://github.com/Analog-Devices-MSDK/VSCode-Maxim/files/9354606/Hello_World-JLink.zip) and extract it to an accessible location.  This is a project containing a special configuration for use with J-Link only.  It comes [pre-configured](https://github.com/Analog-Devices-MSDK/VSCode-Maxim#configuration) for the MAX78000EVKIT.
+4. Download [Hello_World-JLink.zip](https://github.com/Analog-Devices-MSDK/VSCode-Maxim/files/9355333/Hello_World-JLink.zip) and extract it to an accessible location.  This is a project containing a special configuration for use with J-Link only.  It comes [pre-configured](https://github.com/Analog-Devices-MSDK/VSCode-Maxim#configuration) for the MAX78000EVKIT.
 
 5. Launch Visual Studio Code.
 
