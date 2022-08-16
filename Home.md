@@ -1,5 +1,4 @@
 # VSCode-Maxim Wiki
-![VSCode-Maxim](https://github.com/Analog-Devices-MSDK/VSCode-Maxim/blob/main/img/debugger.JPG)
 
 ## Welcome to the VSCode-Maxim wiki!
 
