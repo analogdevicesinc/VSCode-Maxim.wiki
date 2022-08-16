@@ -1,4 +1,4 @@
-## Die Types to Part Numbers
+## Die Types Conversion Table
 
 The MaximSDK's peripheral driver filenames are written using die types (ME15, ME17, AI85, etc.) instead of external part numbers.  
 
