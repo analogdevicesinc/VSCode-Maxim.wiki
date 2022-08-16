@@ -1,4 +1,4 @@
-# Segger J-Link Setup Guide
+## Introduction
 
 The Segger [J-Link](https://www.segger.com/products/debug-probes/j-link/) Debug Probes are popular, high-quality debug adapters that can be used with VSCode-Maxim.  There are two options for setting them up:
 
