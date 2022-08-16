@@ -1,5 +1,3 @@
-# VSCode-Maxim Wiki
-
 ## Welcome to the VSCode-Maxim wiki!
 
 VSCode-Maxim is a set of [Visual Studio Code](https://code.visualstudio.com/) project configurations and utilities for enabling embedded development for [Analog Device's MSDK](https://github.com/Analog-Devices-MSDK/msdk) and the [MAX-series](https://www.maximintegrated.com/en/products/microcontrollers.html) microcontrollers.
