@@ -89,7 +89,7 @@ VSCode-Maxim can also be configured for use with the native JLinkGDBServer progr
 
 7. Add a new variable entry `"JLINK_PATH"` and set the value to the installation path of the J-Link Software package.  Ex:
 
-    <img width="640px" src="https://user-images.githubusercontent.com/38844790/184983935-c42b7c55-c1a9-4c97-9277-0c622ff9327d.JPG">
+    <img width="640px" src="https://user-images.githubusercontent.com/38844790/184987019-ce2400c5-a499-4639-bcea-93bcfa0d17a0.JPG">
 
 The installation steps are complete.  You can now use the Hello_World-JLink project directly and as a starter project. 
 
