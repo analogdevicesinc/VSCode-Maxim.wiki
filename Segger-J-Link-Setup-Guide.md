@@ -2,12 +2,14 @@
 
 The Segger [J-Link](https://www.segger.com/products/debug-probes/j-link/) Debug Probes are popular, high-quality debug adapters that can be used with VSCode-Maxim.  There are two options for setting them up:
 
-1. [J-Link with OpenOCD Debug Server](
+1. [J-Link with OpenOCD Debug Server](#option-1-j-link-with-openocd-debug-server)
     * Easiest to use with the "out of the box" VSCode-Maxim project configurations, but requires overwriting the J-Link adapter's USB drivers.
-2. [J-Link with JLinkGDBServer](
+2. [J-Link with JLinkGDBServer](#option-2-j-link-with-jlinkgdbserver)
     * Uses the native GDB server provided by J-Link, but requires a special set of modified VSCode-Maxim project files.
 
-This guide assumes Windows 10 as the active OS, but the same procedure can theoretically be applied on Linux and MacOS as well.  If you are a Linux and/or MacOS user and would like to contribute to this page, it's more than welcome.
+This guide assumes Windows 10 as the active OS.  The same procedure can theoretically be applied on Linux and MacOS, but has not been tested.  If you're a Linux or MacOS user and would like to contribute to this page, it's more than welcome.
+
+This guide also assumes you already have a working VSCode-Maxim setup.
 
 ## Option 1: J-Link with OpenOCD Debug Server
 
@@ -23,19 +25,19 @@ This option overwrites the J-Link adapter's USB drivers with ones that are compa
 
 4. Under "Options", select "List All Devices".
 
-    ![zadig-listall](https://user-images.githubusercontent.com/38844790/184972343-01b1a422-921b-44a4-ada3-019c39ae4921.JPG)
+    <img width="640px" src="https://user-images.githubusercontent.com/38844790/184972343-01b1a422-921b-44a4-ada3-019c39ae4921.JPG">
 
 5. Use the drop-down menu to select "J-Link", and ensure that WinUSB drivers are selected.
 
-    ![zadig](https://user-images.githubusercontent.com/38844790/184972519-5cb7994d-bb6b-495e-ade1-c6d5f359ae0c.JPG)
+    <img width="640px" src="https://user-images.githubusercontent.com/38844790/184972519-5cb7994d-bb6b-495e-ade1-c6d5f359ae0c.JPG">
 
 6. Click "Replace Driver".  The driver installation may take a few minutes but should take no more than 5.  Verify the driver installation completes successfully, then close the zadig tool.
 
-    ![zadig-success](https://user-images.githubusercontent.com/38844790/184972561-4d1d5b9a-c930-4392-95d9-5d40da05b63e.JPG)
+    <img width="640px" src="https://user-images.githubusercontent.com/38844790/184972561-4d1d5b9a-c930-4392-95d9-5d40da05b63e.JPG">
 
 7. Download the jlink.cfg file.  Place it inside of the `Tools/OpenOCD/scripts/interface` folder of your MaximSDK installation.
 
-    ![jlinkcfg](https://user-images.githubusercontent.com/38844790/184973014-dc38f44d-49a6-46f7-ac33-11ad522b5e96.JPG)
+    <img width="640px" src="https://user-images.githubusercontent.com/38844790/184973014-dc38f44d-49a6-46f7-ac33-11ad522b5e96.JPG">
 
 With the jlink.cfg file placed, the installation steps are complete.  
 
@@ -43,20 +45,19 @@ Now, you only need to set the the `M4_OCD_interface_file` [advanced config optio
 
 Ex:
 
-![m4_ocd_interface_file](https://user-images.githubusercontent.com/38844790/184974908-911c133d-fb54-4105-9be0-e6df4bd88757.JPG)
+<img width="640px" src="https://user-images.githubusercontent.com/38844790/184974908-911c133d-fb54-4105-9be0-e6df4bd88757.JPG">
 
 The standard [Build tasks](https://github.com/Analog-Devices-MSDK/VSCode-Maxim/tree/main#build-tasks) can now be used.
 
 For example, `Flash`...
 
-![flash](https://user-images.githubusercontent.com/38844790/184975808-5220ce27-5359-467f-a5d8-055e3d06ebec.JPG)
+<img width="640px" src="https://user-images.githubusercontent.com/38844790/184975808-5220ce27-5359-467f-a5d8-055e3d06ebec.JPG">
 
 Additionally, the standard `GDB (Arm M4)` launch profile can be used to debug the target.
 
 Ex:
 
-![debug](https://user-images.githubusercontent.com/38844790/184976204-f299ebd2-cecf-48e4-bcca-8d9f8d2fda7d.JPG)
-
+<img width="640px" src="https://user-images.githubusercontent.com/38844790/184976204-f299ebd2-cecf-48e4-bcca-8d9f8d2fda7d.JPG">
 
 ## Option 2: J-Link with JLinkGDBServer
 
@@ -68,15 +69,42 @@ VSCode-Maxim can also be configured for use with the native JLinkGDBServer progr
 
 3. Verify the driver installation of the J-Link adapter with Device Manager.  It should look something like this:
 
-    ![segger-driver](https://user-images.githubusercontent.com/38844790/184977928-c792d195-2ac7-40c9-b6f6-ed0bb715db0d.JPG)
+    <img width="320px" src="https://user-images.githubusercontent.com/38844790/184977928-c792d195-2ac7-40c9-b6f6-ed0bb715db0d.JPG">
 
     If the driver is not properly installed (ie. it's showing up under "Other Devices" and has no driver assigned)...
 
-    ![driver-missing](https://user-images.githubusercontent.com/38844790/184978511-5fe285ba-7d30-4a6b-913f-ccdff8cde455.png)
+    <img width="320px" src="https://user-images.githubusercontent.com/38844790/184978511-5fe285ba-7d30-4a6b-913f-ccdff8cde455.png">
 
     ... the drivers can be installed manually using the files in the `SEGGER/JLink/USBDriver` folder of the J-Link Software installation.  Ex:
 
-    ![manual-drivers](https://user-images.githubusercontent.com/38844790/184979361-d14d6cf1-418c-4e35-90ca-cbb3100ff693.jpg)
+    <img width="640px" src="https://user-images.githubusercontent.com/38844790/184979361-d14d6cf1-418c-4e35-90ca-cbb3100ff693.jpg">
 
-4. (Custom .vscode project folders in progress)...
+4. Download [Hello_World-JLink.zip](https://github.com/Analog-Devices-MSDK/VSCode-Maxim/files/9354606/Hello_World-JLink.zip) and extract it to an accessible location.  This is a project containing a special configuration for use with J-Link only.  It comes [pre-configured](https://github.com/Analog-Devices-MSDK/VSCode-Maxim#configuration) for the MAX78000EVKIT.
+
+5. Launch Visual Studio Code.
+
+6. Use `CTRL + SHIFT + P` to open a developer prompt, and find the "Open Settings (JSON)" command.
+
+    <img width="640px" src="https://user-images.githubusercontent.com/38844790/184982242-637fefc5-3ac5-4a29-9303-fee67b0d5e55.JPG">
+
+7. Add a new variable entry `"JLINK_PATH"` and set the value to the installation path of the J-Link Software package.  Ex:
+
+    <img width="640px" src="https://user-images.githubusercontent.com/38844790/184983935-c42b7c55-c1a9-4c97-9277-0c622ff9327d.JPG">
+
+The installation steps are complete.  You can now use the Hello_World-JLink project directly and as a starter project. 
+
+It has a custom `Flash (J-Link)` [Build Task](https://github.com/Analog-Devices-MSDK/VSCode-Maxim#build-tasks):
+
+<img width="480px" src="https://user-images.githubusercontent.com/38844790/184985741-6ca6003b-e1bf-4b3a-b9bc-6b7120cbf5bd.JPG">
+
+As well as a custom `J-Link (M4)` debug profile:
+
+<img width="640px" src="https://user-images.githubusercontent.com/38844790/184985409-287b7a3c-7e1b-4b49-beed-082b519231fc.JPG">
+
+These both use the native JLinkGDBServerCL GDB Server.  They will be integrated into the next Release version of the mainline VSCode-Maxim project.  For now, please use the starter project.
+
+
+
+
+
 
