@@ -1,5 +1,3 @@
-## Introduction
-
 A peripheral browser lets you quickly view the formatted register-level contents of the peripheral blocks on a target microcontroller under debug.  Currently, VSCode-Maxim does not feature a true peripheral browser.  It would require a VSCode extension, which is in the pipeline eventually, but at the moment the recommended way to do this is with watch expressions.  
 
 Ex:
