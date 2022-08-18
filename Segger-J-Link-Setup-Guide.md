@@ -35,7 +35,7 @@ This option overwrites the J-Link adapter's USB drivers with ones that are compa
 
     <img width="640px" src="https://user-images.githubusercontent.com/38844790/184972561-4d1d5b9a-c930-4392-95d9-5d40da05b63e.JPG">
 
-7. Download the jlink.cfg file.  Place it inside of the `Tools/OpenOCD/scripts/interface` folder of your MaximSDK installation.
+7. Download the [jlink.cfg](https://github.com/Analog-Devices-MSDK/VSCode-Maxim/files/9366686/jlink-cfg.zip) file.  Place it inside of the `Tools/OpenOCD/scripts/interface` folder of your MaximSDK installation.
 
     <img width="640px" src="https://user-images.githubusercontent.com/38844790/184973014-dc38f44d-49a6-46f7-ac33-11ad522b5e96.JPG">
 
