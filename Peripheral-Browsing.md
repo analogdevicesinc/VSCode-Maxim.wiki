@@ -12,4 +12,4 @@ You can also do logical operations inside the watch expression.
 
 You can also set register and variable values through these same watch-points.  (Right click -> Set Value)
 
-It's a little more of a manual effort, but this is current solution for advanced peripheral browsing.  It should be noted that the debugger's watch-points are contextual, meaning that its symbol look-ups will depend on its currently active point in your program.
+It's a little more of a manual effort, but this is the current solution for advanced peripheral browsing.  It should be noted that the debugger's watch-points are contextual, meaning that its symbol look-ups will depend on its currently active point in your program.
