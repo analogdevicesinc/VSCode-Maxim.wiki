@@ -8,24 +8,26 @@ To debug a RISC-V project:
 
 1. Connect _both_ your Arm (SWD) and RISC-V (JTAG) debuggers.  VSCode-Maxim projects come pre-configured to use the [ARM-USB-OCD-H](https://www.olimex.com/Products/ARM/JTAG/ARM-USB-OCD-H/) + [ARM-JTAG-20-10](https://www.olimex.com/Products/ARM/JTAG/ARM-JTAG-20-10/) adapters for the RISC-V JTAG port.
 
-2. Make sure your Olimex debugger drivers are installed correctly.  Sometimes they need to be updated using the "zadig" tool.  See [this](https://www.olimex.com/Products/ARM/JTAG/_resources/ARM-USB-OCD_and_OCD_H_manual.pdf) Olimex User Manual for more details.
+2. Make sure your Olimex debugger drivers are installed correctly.  Sometimes they need to be updated using the "zadig" tool.  See Section 3.3.3 of the [Olimex User Manual](https://www.olimex.com/Products/ARM/JTAG/_resources/ARM-USB-OCD_and_OCD_H_manual.pdf), and use the Zadig tool to install WinUSB drivers.
 
-3. Run the "Flash" task.
+3. Download the [max78000_riscv.cfg](https://github.com/Analog-Devices-MSDK/VSCode-Maxim/files/9587266/max78000_riscv.zip) file and place it in the `Tools/OpenOCD/scripts/target` folder of your MaximSDK installation.
+
+4. Run the "Flash" task.
 
     ![image](https://user-images.githubusercontent.com/38844790/168398354-2ac2961b-6d45-4f84-8805-0ab5339a4b98.png)
 
-4. Launch the debugger using the GDB (Arm M4) profile first:
+5. Launch the debugger using the GDB (Arm M4) profile first:
 
     ![image](https://user-images.githubusercontent.com/38844790/168398415-147a3a96-1a7d-4057-8a32-0dfaf2d378c1.png)
 
     ... which should hit the breakpoint in `main.c`...
     ![image](https://user-images.githubusercontent.com/38844790/168398503-0f2ae9c1-f535-4d41-aed9-9d9e19b16303.png)
 
-5. Continue the debugger.  The code in `main.c` will boot up the RISC-V core.  You can optionally set a breakpoint on `WakeISR` to see when the RISC-V core has signaled it's ready.
+6. Continue the debugger.  The code in `main.c` will boot up the RISC-V core.  You can optionally set a breakpoint on `WakeISR` to see when the RISC-V core has signaled it's ready.
 
     ![image](https://user-images.githubusercontent.com/38844790/168398665-9486e1b6-73bd-481e-a4b5-15dd44c7d7b9.png)
 
-6. Now, launch another debugger window with the GDB (RISC-V) profile.
+7. Now, launch another debugger window with the GDB (RISC-V) profile.
 
     ![image](https://user-images.githubusercontent.com/38844790/168398707-b6771bf3-b6bf-47a2-b963-b0b9fc003ca4.png)
 
@@ -35,6 +37,6 @@ To debug a RISC-V project:
 
     ![image](https://user-images.githubusercontent.com/38844790/168399130-95fe7539-fb46-4c06-a268-6b720403b539.png)
 
-7. From here, the debugger should be fully functional.  Ex, stepping through loading CNN weights on the MAX78000 RISC-V core:
+8. From here, the debugger should be fully functional.  Ex, stepping through loading CNN weights on the MAX78000 RISC-V core:
 
     ![image](https://user-images.githubusercontent.com/38844790/168399419-d0488a0e-2068-4cc7-9108-0a296fdc04b4.png)
