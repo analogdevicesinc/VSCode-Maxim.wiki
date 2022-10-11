@@ -23,7 +23,13 @@ Opening a VSCode-Maxim project with `File > Open Folder` should make Maxim's too
 
    ![Make -v example output](https://raw.githubusercontent.com/MaximIntegratedTechSupport/VSCode-Maxim/main/img/make_test.JPG)
 
-If the tools are not accessible from the terminal, then the system settings and/or project settings must be examined further.  (Troubleshooting guide is in progress)
+If the tools are not accessible from the terminal, then the system settings and/or project settings must be examined further.
+
+Before proceeding, ensure **that all required components are actually installed** using the `MaintenanceTool` program found in the root directory of the MaximSDK, and that **all components are updated to their latest versions**.
+
+<img src="https://user-images.githubusercontent.com/38844790/195166956-aec86d5e-bc29-4487-a7f4-37612032ac1b.png" width="480"></img>
+
+
 
 ### Common Issues Caused by a Bad MAXIM_PATH
 
